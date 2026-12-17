@@ -1,0 +1,65 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan" style="color:#B30015;">WAYVZ SMS for Odoo</h2>
+            <h3 class="oe_slogan">Send every Odoo SMS through WAYVZ, and see each one reach the handset</h3>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <p class="oe_mt32">
+                Install this module, add your WAYVZ API key and sender name, and Odoo stops using IAP credits
+                for SMS. Everything that already sends SMS in Odoo keeps working the same way, through WAYVZ:
+            </p>
+            <ul>
+                <li>SMS Marketing campaigns and mass SMS from any list view</li>
+                <li>SMS notifications from Sales, Inventory, CRM and other apps that use Odoo's SMS module</li>
+                <li>SMS templates and automated actions that send SMS</li>
+                <li>The "Send SMS" button in the chatter</li>
+            </ul>
+            <p>WAYVZ sends over direct carrier routes worldwide, priced per country in USD.
+                See the prices at <a href="https://api.wayvzgroup.com/pricing" target="_blank">api.wayvzgroup.com/pricing</a>.</p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h3>What you get</h3>
+            <ul>
+                <li><b>Delivery reports.</b> WAYVZ tells Odoo when a message is delivered, expired or rejected.
+                    The chatter icon, the SMS record and the SMS Marketing statistics update on their own.</li>
+                <li><b>Clear failure reasons.</b> A wrong number, a low prepaid balance or an unsupported network
+                    shows up on the message with the reason WAYVZ gave.</li>
+                <li><b>Signed webhooks.</b> Every delivery report is checked against your webhook secret
+                    (HMAC-SHA256, 5 minute window) before Odoo reads it.</li>
+                <li><b>Sandbox mode.</b> Use an sk_test_ key to try everything without sending or paying.</li>
+                <li><b>Per company.</b> In a multi-company database, each company chooses WAYVZ or Odoo IAP
+                    and has its own key and sender.</li>
+                <li><b>Fast batches.</b> Up to 100 messages and 1,000 numbers per API call.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h3>Setup in three steps</h3>
+            <ol>
+                <li>Create a free WAYVZ account at <a href="https://api.wayvzgroup.com/app" target="_blank">api.wayvzgroup.com/app</a>
+                    and copy an API key and a webhook secret. A sandbox key works straight away.</li>
+                <li>In Odoo, open Settings, General Settings, SMS. Tick "Send SMS through WAYVZ" and fill in
+                    the API key, sender name and webhook secret.</li>
+                <li>Click "Test connection", then save.</li>
+            </ol>
+            <p>Delivery reports need Odoo to be reachable from the internet over https.
+                Full documentation: <a href="https://api.wayvzgroup.com/docs" target="_blank">api.wayvzgroup.com/docs</a>.
+                Questions: <a href="mailto:support@wayvzgroup.com">support@wayvzgroup.com</a></p>
+        </div>
+    </div>
+</section>

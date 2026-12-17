@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.sms.wayvz</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sms.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//widget[@service_name='sms']" position="before">
+                <div class="o_row">
+                    <field name="sms_wayvz_enabled"/>
+                    <label for="sms_wayvz_enabled" string="Send SMS through WAYVZ"/>
+                </div>
+                <div class="content-group mt-2" invisible="not sms_wayvz_enabled">
+                    <div class="text-muted mb-2">
+                        Every SMS this company sends goes through WAYVZ instead of Odoo IAP.
+                    </div>
+                    <div class="row mt-2">
+                        <label for="sms_wayvz_api_key" string="API key" class="col-lg-4 o_light_label"/>
+                        <field name="sms_wayvz_api_key" password="True" placeholder="sk_live_... or sk_test_..."
+                               required="sms_wayvz_enabled"/>
+                    </div>
+                    <div class="row mt-2">
+                        <label for="sms_wayvz_sender" string="Sender name" class="col-lg-4 o_light_label"/>
+                        <field name="sms_wayvz_sender" placeholder="WAYVZ" required="sms_wayvz_enabled"/>
+                    </div>
+                    <div class="row mt-2">
+                        <label for="sms_wayvz_webhook_secret" string="Webhook secret" class="col-lg-4 o_light_label"/>
+                        <field name="sms_wayvz_webhook_secret" password="True"
+                               placeholder="Needed for delivery reports"/>
+                    </div>
+                    <div class="row mt-2">
+                        <label for="sms_wayvz_base_url" string="Base URL" class="col-lg-4 o_light_label"/>
+                        <field name="sms_wayvz_base_url" placeholder="https://api.wayvzgroup.com"/>
+                    </div>
+                    <div class="alert alert-info mt-2" role="status" invisible="not sms_wayvz_is_sandbox">
+                        This is a sandbox key (sk_test_). WAYVZ simulates every message: nothing is sent or charged.
+                    </div>
+                    <field name="sms_wayvz_is_sandbox" invisible="1"/>
+                    <div class="mt-2">
+                        <button name="action_sms_wayvz_test_connection" type="object" icon="oi-arrow-right"
+                                class="btn-link" string="Test connection"/>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//widget[@service_name='sms']" position="attributes">
+                <attribute name="invisible">sms_wayvz_enabled</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
